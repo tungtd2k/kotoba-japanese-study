@@ -9,7 +9,7 @@
 <style>
 /* Kotoba learning dashboard */
 .brand{display:flex;align-items:center;gap:12px}.brandmark{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#243f35;color:#e5f0d7;font-family:var(--font-jp);font-size:1.5rem}.brand h1{font-size:1.25rem}.brand .sub{font-size:.85rem}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin:22px 0 18px}.welcome,.streak,.lesson,.level-card{background:var(--surface);border:1px solid var(--line);border-radius:18px}.welcome{padding:26px;background:linear-gradient(135deg,#f4f1e8,#e9f0e7);color:#243f35;border-color:#d9e2d5}.welcome .eyebrow,.eyebrow{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#64816e}.welcome h2{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.12;letter-spacing:-.04em;margin:10px 0}.welcome p{max-width:460px;color:#52665a}.welcome .btn.primary{background:#243f35;border-color:#243f35;color:white}.streak{padding:20px;display:flex;flex-direction:column;justify-content:space-between}.streak strong{font-size:2.1rem;letter-spacing:-.04em}.streak p{color:var(--muted);margin:4px 0}.meter{height:8px;background:var(--soft);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#8aab78;border-radius:9px;transition:width .3s}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 12px}.section-title h2{font-size:1.15rem;margin:0}.section-title p{margin:3px 0 0;color:var(--muted);font-size:.86rem}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.level-card{padding:17px;position:relative;overflow:hidden}.level-card.active{border-color:#8aab78;box-shadow:inset 0 0 0 1px #8aab78}.level-card .level{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.12em}.level-card h3{font-size:1.35rem;margin:6px 0}.level-card p{font-size:.84rem;color:var(--muted);margin:0 0 15px;min-height:40px}.level-card .count{font-size:.76rem;color:var(--muted);margin-top:7px}.level-card .pill{display:inline-block;border-radius:99px;padding:4px 9px;background:var(--soft);font-size:.72rem;color:var(--muted)}.lessons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.lesson{padding:16px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;transition:transform .15s,border-color .15s}.lesson:hover{transform:translateY(-2px);border-color:#8aab78}.lesson .icon{font-size:1.3rem}.lesson h3{font-size:.95rem;margin:11px 0 4px}.lesson p{color:var(--muted);font-size:.8rem;margin:0}.lesson .arrow{float:right;color:var(--muted)}.roadmap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 17px;border-radius:15px;background:var(--soft);font-size:.84rem}.roadmap b{font-size:.95rem}.roadmap .dot{color:#89a77d}.study-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 8px}.study-head h2{font-size:1.15rem;margin:0}.bar{top:0}footer{margin:30px 0 8px;text-align:center;color:var(--muted);font-size:.78rem}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.streak{gap:12px}.levels{grid-template-columns:1fr}.level-card{padding:14px}.level-card p{min-height:auto}.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{align-items:start;flex-direction:column}.bar{position:static;flex-direction:column;align-items:stretch}.bar>*{margin:0 0 10px}.bar .seg{display:flex}.bar .seg button{flex:1;min-width:0;padding:8px 2px;font-size:.83rem;white-space:nowrap}}
+@media(max-width:760px){.lesson-list{grid-template-columns:repeat(2,1fr)}.vocab-grid{grid-template-columns:repeat(2,1fr)}.next-units{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.streak{gap:12px}.levels{grid-template-columns:1fr}.level-card{padding:14px}.level-card p{min-height:auto}.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{align-items:start;flex-direction:column}.bar{position:static;flex-direction:column;align-items:stretch}.bar>*{margin:0 0 10px}.bar .seg{display:flex}.bar .seg button{flex:1;min-width:0;padding:8px 2px;font-size:.83rem;white-space:nowrap}}
 /* Layout: sticky tab bar on top, one working panel below; chart on the left, detail on the right when wide */
 :root{
   --bg:#F2F4F8; --surface:#FFFFFF; --ink:#18213D; --muted:#5B6585; --line:#D9DEEA;
@@ -152,6 +152,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
+<style>
+.lesson-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}.unit-btn{padding:12px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--ink);font:inherit;cursor:pointer}.unit-btn[aria-pressed=true]{border-color:#8aab78;box-shadow:inset 0 0 0 1px #8aab78}.unit-btn small{display:block;color:var(--muted)}.unit{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}.unit h3{margin:0 0 6px}.unit p{margin:4px 0;color:var(--muted)}.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.vocab{border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;padding:11px;cursor:pointer}.vocab b{display:block;font:700 1.25rem var(--font-jp)}.vocab span,.vocab small{display:block;color:var(--muted)}.grammar{padding:14px;border-radius:12px;background:var(--soft);margin-top:12px}.grammar strong{display:block;margin-bottom:6px}.example{font-family:var(--font-jp);font-size:1.08rem;margin-top:8px!important;color:var(--ink)!important}.practice{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.practice-q{font-weight:700}.practice-options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.practice-options button{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;padding:8px 12px;cursor:pointer}.practice-options button[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}#lesson-feedback{min-height:1.5em;color:var(--good);font-weight:700}.next-units{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.next-units article{padding:14px;background:var(--soft);border-radius:12px}.next-units h3{margin:0 0 5px;font-size:1rem}.next-units p{margin:0;color:var(--muted);font-size:.85rem}
+@media(max-width:760px){.lesson-list{grid-template-columns:repeat(2,1fr)}.vocab-grid{grid-template-columns:repeat(2,1fr)}.next-units{grid-template-columns:1fr}}
+</style>
 <div class="wrap">
   <div id="err" hidden></div>
   <div id="toast" role="status" hidden></div>
@@ -172,6 +176,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     </div>
     <div class="section-title"><div><h2>Học nhanh</h2><p>Chọn một cách luyện tập phù hợp với bạn.</p></div></div>
     <div class="lessons">
+      <button class="lesson" data-open="lessons"><span class="icon">文</span><span class="arrow">↗</span><h3>Bài học N5</h3><p>Từ vựng, ngữ pháp và câu hỏi ôn tập.</p></button>
       <button class="lesson" data-open="chart"><span class="icon">あ</span><span class="arrow">↗</span><h3>Bảng Hiragana</h3><p>Tra chữ, cách đọc và mẹo nhớ.</p></button>
       <button class="lesson" data-open="flash"><span class="icon">▤</span><span class="arrow">↗</span><h3>Thẻ ghi nhớ</h3><p>Ôn chữ theo nhịp độ của bạn.</p></button>
       <button class="lesson" data-open="quiz"><span class="icon">✳</span><span class="arrow">↗</span><h3>Trắc nghiệm</h3><p>Kiểm tra khả năng nhận diện.</p></button>
@@ -180,9 +185,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="section-title"><div><h2>Con đường phía trước</h2><p>Từng chặng nhỏ tạo nên nền tảng vững chắc.</p></div></div>
     <div class="roadmap"><b>N5</b><span>Kana · Từ vựng · Ngữ pháp</span><span class="dot">●</span><b>N4</b><span>Giao tiếp · Kanji · Đọc hiểu</span><span class="dot">●</span><b>N3</b><span>Nghe đọc · Ứng dụng thực tế</span></div>
   </section>
-  <div class="study-head"><h2>Góc luyện tập</h2><span class="eyebrow">KANA · N5</span></div>
+  <div class="study-head"><h2>Góc luyện tập</h2><span class="eyebrow" id="study-label">KANA · N5</span></div>
   <div class="bar">
     <div class="seg" role="tablist" aria-label="Chức năng" id="tabs">
+      <button role="tab" data-tab="lessons" aria-selected="false">Bài N5</button>
       <button role="tab" data-tab="chart" aria-selected="true">Bảng chữ</button>
       <button role="tab" data-tab="flash" aria-selected="false">Thẻ nhớ</button>
       <button role="tab" data-tab="quiz" aria-selected="false">Kiểm tra</button>
@@ -193,6 +199,14 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <button data-s="kata" aria-pressed="false">Katakana</button>
     </div>
   </div>
+
+  <section class="panel" id="p-lessons" hidden>
+    <p class="tip left">Học theo thứ tự: xem từ mới, đọc mẫu câu thành tiếng, rồi làm 5 câu ôn tập. Tiến độ được lưu trên thiết bị này.</p>
+    <div class="lesson-list" id="lesson-list" aria-label="Chọn bài học"></div>
+    <div id="lesson-content"></div>
+    <div class="section-title"><div><h2>Sau N5</h2><p>Nội dung tiếp theo sẽ mở rộng theo cùng cấu trúc bài học.</p></div></div>
+    <div class="next-units"><article><h3>N4 · Giao tiếp hằng ngày</h3><p>Thể quá khứ, thể て, xin phép và nhờ vả; đọc hội thoại ngắn.</p></article><article><h3>N3 · Diễn đạt và đọc hiểu</h3><p>Thể thông thường, nguyên nhân và so sánh; luyện đọc đoạn văn theo ngữ cảnh.</p></article><article><h3>Các kiểu luyện tập</h3><p>Từ vựng · Ngữ pháp · Nghe và nhắc lại · Đọc hiểu · Kanji theo cấp độ.</p></article></div>
+  </section>
 
   <section class="panel" id="p-chart">
     <div class="split">
@@ -676,7 +690,9 @@ function updateDashboard(){
   $("kana-percent").textContent=pct+"%";$("kana-meter").style.width=pct+"%";
   $("kana-count").textContent=count+" / 92 ký tự đã thuộc";
   $("kana-caption").textContent=count?"Tốt lắm! Tiếp tục ôn để nhớ lâu hơn.":"Hãy bắt đầu với Hiragana hôm nay.";
-  $("n5-meter").style.width=pct+"%";$("n5-count").textContent="Kana · "+pct+"%";
+  const done=window.kotobaLessonProgress?window.kotobaLessonProgress():0;
+  const n5=Math.round((pct+done/4*100)/2);
+  $("n5-meter").style.width=n5+"%";$("n5-count").textContent="N5 · Kana "+pct+"% · Bài "+done+"/4";
 }
 function openStudy(t){setTab(t);document.querySelector(".study-head").scrollIntoView({behavior:"smooth",block:"start"})}
 document.querySelectorAll(".lesson").forEach(b=>b.addEventListener("click",()=>openStudy(b.dataset.open)));
@@ -684,5 +700,6 @@ $("start-study").addEventListener("click",()=>openStudy("chart"));
 $("f-yes").addEventListener("click",updateDashboard);
 updateDashboard();
 </script>
+<script src="./lessons.js"></script>
 
 </body></html>
