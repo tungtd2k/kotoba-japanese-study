@@ -59,6 +59,118 @@
     {title:"Điều kiện ～たら và nhượng bộ ～ても",grammar:["Vたら／い-adj かったら","な-adj／N だったら","～ても／～でも","もし ～たら"],goal:"Nói nếu/khi một điều kiện xảy ra thì làm gì, và diễn đạt dù thế nào vẫn… .",explain:"たら tạo điều kiện từ thể た; mệnh đề sau nói kết quả hoặc đề nghị. ても/でも diễn tả ‘dù…thì vẫn…’. Đây là bài cuối: tổng hợp các dạng câu và chọn mẫu theo ý nghĩa.",speak:"じかんが あったら、いっしょに えいがを みましょう。あめが ふっても いきます。",words:["もし|moshi|nếu","たら|tara|nếu/khi","ても|temo|dù…cũng","じかん|jikan|thời gian","ひま|hima|rảnh","あめ|ame|mưa","ふります|furimasu|rơi (mưa/tuyết)","いそがしい|isogashii|bận","だいじょうぶ|daijoubu|không sao","けっこう|kekkou|được, khá"],quiz:[["‘Nếu rảnh thì…’: ひまだ ___",["ったら","ても","ので","ながら"],0,"な-adj: ひまだったら."],["～ても／～でも nghĩa là…",["dù…thì vẫn…","vì…nên…","trước khi…","đã từng…"],0,"Đây là mẫu câu nhượng bộ." ]]},
     {title:"Tổng ôn và tự đánh giá N5",grammar:["ôn trợ từ は／が／を／に／で／へ／と／の","ôn thể ます／て／ない／た／thể thường","ôn tính từ, so sánh, tồn tại và điều kiện"],goal:"Kiểm tra lại các mẫu câu chính trước khi làm đề tổng hợp và chuyển sang phần luyện đọc/nghe.",explain:"Làm lại các câu sai trước, đọc to câu mẫu và giải thích vì sao chọn trợ từ/dạng động từ. Bài tổng ôn không giới thiệu mẫu mới; dùng nó để xác định phần cần học lại.",speak:"まいにち にほんごを べんきょうしています。わからない ことばを じしょで しらべます。",words:["ふくしゅう|fukushuu|ôn tập","ぶんぽう|bunpou|ngữ pháp","たんご|tango|từ vựng","しつもん|shitsumon|câu hỏi","こたえ|kotae|câu trả lời","まちがい|machigai|lỗi","せいかい|seikai|đáp án đúng","もういちど|mou ichido|thêm một lần nữa","ごうかく|goukaku|đỗ, đạt","もくひょう|mokuhyou|mục tiêu"],quiz:[["‘Học ở thư viện’: trợ từ nơi hành động là…",["で","に","を","の"],0,"で đánh dấu địa điểm diễn ra hành động."],["‘Đã từng đọc’ dùng…",["よんだことがあります","よむことがあります","よんでいます","よみたいです"],0,"Kinh nghiệm dùng thể た + ことがあります." ]]}
   ];
+  const lessonNotes=[
+    "Câu danh từ lịch sự có thể dựng theo ba bước: chọn chủ đề, đánh dấu bằng は, rồi nói chủ đề thuộc nhóm/nghề nào với です. Dạng phủ định đổi です thành じゃありません; câu hỏi thêm か ở cuối, không cần đảo trật tự. も thay は khi ý là ‘cũng’. Trong giao tiếp, thường lược あなた và gọi tên + さん để tự nhiên hơn.",
+    "Trước tiên chọn từ thay thế hay từ đứng trước danh từ: これ／それ／あれ dùng độc lập, còn この／その／あの bắt buộc có danh từ ngay sau. の nối hai danh từ theo quan hệ sở hữu, xuất xứ hoặc loại. Dùng そうです để xác nhận cả nhận định; khi nói tên vật cụ thể, lặp lại danh từ sẽ rõ hơn.",
+    "ここ／そこ／あそこ chỉ vị trí theo khoảng cách với người nói và người nghe; どこ hỏi vị trí. Dùng N は tầng/địa điểm です để trả lời vị trí cơ sở, còn いくらですか hỏi giá. こちら／どちら lịch sự hơn ここ／どこ và cũng có thể dùng khi hỏi lựa chọn hoặc phương hướng.",
+    "Nói giờ theo thứ tự giờ rồi phút; chú ý cách đọc đặc biệt như よじ, しちじ, くじ và phút いっぷん／さんぷん／ろっぷん. に đặt sau thời điểm cụ thể khi có hành động, nhưng thường bỏ sau きょう, あした, まいにち. から nêu điểm bắt đầu, まで nêu điểm kết thúc; động từ lịch sự đổi đuôi theo hiện tại/tương lai hoặc quá khứ.",
+    "Dựng câu di chuyển bằng cách nêu điểm xuất phát (から), người đi cùng (と), phương tiện (で), đích đến (へ／に), rồi động từ 行きます／来ます／帰ります. へ đọc là ‘e’ và nhấn hướng; に nhấn điểm đến. Với いつ hỏi thời gian, thông thường không gắn に.",
+    "Trong câu hành động, を đánh dấu vật chịu tác động; で chỉ nơi hành động xảy ra; と có thể nối người cùng làm. Muốn mời, dùng động từ thể ます bỏ ます + ませんか; đây là lời hỏi ý nhẹ nhàng. ましょう đề nghị cùng làm và thường thể hiện quyết định chủ động hơn.",
+    "で chỉ công cụ hoặc ngôn ngữ sử dụng. Với tặng/nhận đồ vật, hãy xác định góc nhìn trước: あげます = mình/nhóm mình cho người khác; もらいます = mình nhận từ ai; くれます = người khác cho mình/nhóm mình. Người cho/nhận thường đi với に, vật được cho đi với を.",
+    "い-adjective giữ nguyên trước danh từ và đổi phủ định bằng cách bỏ い + くないです; いい là ngoại lệ, đổi thành よくないです. な-adjective thêm な trước danh từ, nhưng đứng cuối câu chỉ cần です; phủ định dùng じゃありません. Không ghép い-adjective với じゃありません.",
+    "好き・嫌い・上手・下手・わかります mô tả mức độ/cảm nhận nên đối tượng thường đánh dấu bằng が, dù cả cụm có thể lấy người nói làm chủ đề với は. とても đi với khẳng định để nhấn mạnh; あまり／ぜんぜん thường đi với phủ định. Nêu nguyên nhân bằng một mệnh đề + から.",
+    "Câu tồn tại có hai thứ tự thường gặp: nơi chốn に + vật/người が + あります／います; hoặc vật/người は + vị trí に + あります／います. あります dùng cho đồ vật/cây cối; います dùng cho người/động vật. Vị trí tương đối như 上・下・前・後ろ thường nối với vật bằng の.",
+    "Trước khi chọn bộ đếm, xác định mình đếm vật gì: đồ nhỏ thường đếm ～つ, người dùng ～人, thời lượng dùng ～時間, số lần dùng ～回. Một số cách đọc bất quy tắc cần học thuộc như ひとつ／ふたつ／みっつ, ひとり／ふたり. どのくらい hỏi khoảng thời gian hoặc mức độ; ぐらい nêu ước lượng.",
+    "So sánh hai đối tượng theo công thức A は B より tính từ; ～のほうが nhấn bên hơn; ～と～とどちらが hỏi bên nào trong hai; ～の中で～がいちばん hỏi nhất trong phạm vi. Khi kể quá khứ, い-adjective đổi い thành かった; な-adjective và danh từ dùng でした.",
+    "N がほしいです diễn tả muốn có một vật; động từ thể ます bỏ ます + たいです diễn tả muốn làm. Nêu mục đích đi/đến bằng động từ bỏ ます + に + 行きます／来ます／帰ります. たい chia gần như い-adjective; khi nói mong muốn của người khác, tiếng Nhật thường dùng cách diễn đạt thận trọng hơn.",
+    "Thể て dùng để nối hành động, nhờ ai làm và diễn tả trạng thái đang tiếp diễn. Chuyển từ ます-form theo nhóm: nhóm 1 đổi âm cuối thành って／んで／いて／いで／して; nhóm 2 bỏ ます + て; します→して, きます→きて; 行きます là ngoại lệ 行って. Vています có nghĩa đang làm hoặc trạng thái còn tiếp diễn tùy động từ.",
+    "Xin phép: Vて + もいいですか; cho phép: Vてもいいです; cấm: Vてはいけません. Câu trả lời được phép có thể là はい、いいです; từ chối lịch sự thường dùng すみません、ちょっと… thay vì đáp cụt. Không nhầm てもいい (được phép) với てはいけない (bị cấm).",
+    "てから nối hai hành động theo thứ tự: làm A xong rồi mới làm B. Các tính từ cũng nối được: い-adjective bỏ い + くて; な-adjective/danh từ + で. Khi liệt kê nhiều đặc điểm, くて／で kết nối phần mô tả; động từ cuối câu thể hiện thời hoặc kết luận chính.",
+    "Đổi sang thể ない theo nhóm: nhóm 1 đổi âm cuối hàng う sang hàng あ + ない (う đổi thành わない); nhóm 2 bỏ ます + ない; します→しない, きます→こない. Sau đó dùng ないでください (xin đừng), なければなりません (phải), なくてもいいです (không cần). Có thể rút gọn khẩu ngữ なければ→なきゃ nhưng bài viết lịch sự nên dùng dạng đầy đủ.",
+    "Thể từ điển là dạng tra từ. Động từ thể từ điển + ことができます diễn tả khả năng; 趣味は + động từ thể từ điển + ことです danh hóa sở thích; trước 前に cũng dùng thể từ điển. Động từ nhóm 1 đổi âm cuối hàng い sang hàng う; nhóm 2 bỏ ます + る; hai động từ bất quy tắc là する／来る.",
+    "Kinh nghiệm dùng thể た + ことがあります, thường đi với 一度／何度も; không dùng mẫu này để kể việc vừa mới làm ở một thời điểm cụ thể. Vたり、Vたりします chọn vài hoạt động làm ví dụ chứ không liệt kê hết. Biến đổi trạng thái: い-adjective bỏ い + くなります; な-adjective/danh từ + になります.",
+    "Thể thông thường thay です／ます trong hội thoại thân mật và đứng trước một số cấu trúc. Động từ có hiện tại khẳng định (thể từ điển), hiện tại phủ định (ない), quá khứ (た), quá khứ phủ định (なかった). な-adjective/danh từ dùng だ ở khẳng định hiện tại nhưng thường bỏ だ trong câu hỏi thân mật. Chọn thể theo quan hệ và hoàn cảnh, không chỉ theo độ ngắn.",
+    "Trước と思います đặt mệnh đề thể thông thường; với danh từ/な-adjective hiện tại khẳng định cần だと思います. Trước と言います cũng dùng thể thông thường để trích nguyên nội dung. でしょう diễn tả dự đoán hoặc tìm sự đồng tình; từ để hỏi + か tạo thông tin chưa xác định như どこか (nơi nào đó) hoặc câu gián tiếp.",
+    "Mệnh đề bổ nghĩa đặt ngay trước danh từ chính và dùng thể thông thường, không thêm の giữa động từ và danh từ: 本を読んでいる人. い-adjective đứng nguyên; な-adjective thêm な; danh từ thêm の. Khi đọc câu dài, tìm danh từ cuối cụm trước, rồi xác định mệnh đề phía trước mô tả danh từ đó như thế nào.",
+    "Vる／Vた + とき phân biệt việc chưa xảy ra hoặc đã xảy ra trước mốc ‘khi’; N のとき và adjective + とき cũng làm cụm thời gian. Vると nêu kết quả tự nhiên/thường xuyên khi có điều kiện; không dùng vế sau để ra lệnh, mời hoặc yêu cầu. Trong chỉ đường, động từ thể て nối các chặng liên tiếp.",
+    "Vてあげます là mình làm giúp người khác; Vてもらいます là mình nhận/nhờ sự giúp đỡ; Vてくれます là người khác làm điều có lợi cho mình/nhóm mình. Chọn góc nhìn trước khi chọn động từ, rồi xác định ai thực hiện hành động. Tránh あげます khi khiến người nghe cảm thấy mình đang khoe ơn; có thể dùng cách nói trung tính hơn.",
+    "Tạo ～たら bằng thể た + ら; với い-adjective dùng かったら, với な-adjective/danh từ dùng だったら. Vế sau có thể là kết quả, lời mời hoặc yêu cầu. ～ても／～でも có nghĩa ‘dù… vẫn…’; động từ dùng thể て + も, tính từ/danh từ biến đổi tương ứng. Dùng もし để nhấn mạnh giả định nhưng không bắt buộc.",
+    "Ôn theo quy trình: nhận diện loại từ, gạch chân từ thời gian/nơi chốn/đối tượng, chọn trợ từ, chia động từ rồi đọc lại nghĩa toàn câu. Với mỗi câu sai, viết lại công thức và tạo một câu mới bằng từ khác; không chỉ ghi nhớ đáp án. Tự kiểm tra cả nghe, đọc kana/kanji cơ bản, từ vựng, ngữ pháp và đọc hiểu ngắn.",
+  ];
+  const lessonPitfalls=[
+    "は đọc là wa khi làm trợ từ; đừng đặt を sau nghề nghiệp. Tên người nghe thường đi với さん, còn あなた dễ nghe xa cách nếu đã biết tên.",
+    "Không dùng この đứng một mình: phải có danh từ theo sau. Ngược lại これ không đi trực tiếp trước danh từ.",
+    "どこ hỏi vị trí, いくら hỏi giá, どちら là cách hỏi lịch sự/lựa chọn. Phân biệt địa điểm にあります với tầng は～階です.",
+    "Không thêm に máy móc sau mọi từ chỉ thời gian: きょう・あした・まいにち thường không cần に. Đừng nhầm から với まで.",
+    "へ đọc là e. Không dùng で cho đích đến; phương tiện dùng で, đích dùng へ／に. いつ thường không cần に.",
+    "に chỉ nơi tồn tại, còn で là nơi diễn ra hành động. Không dùng を với người cùng đi; dùng と.",
+    "あげます／もらいます／くれます không thể đổi tùy ý: kiểm tra ai là người cho và người nói đứng ở phía nào.",
+    "い-adjective phủ định không dùng じゃありません; いい đổi thành よくない, không phải いくない.",
+    "Đối tượng của 好き・上手・わかります thường dùng が, không dùng を theo thói quen của động từ tác động.",
+    "Không dùng あります cho người hoặc động vật; không dùng います cho đồ vật vô tri trong mẫu tồn tại cơ bản.",
+    "Không suy rộng một bộ đếm cho mọi vật. Học ngoại lệ ひとり／ふたり và phân biệt ～時間 (thời lượng) với 何時 (mấy giờ).",
+    "より đánh dấu chuẩn để so; のほうが là phía nổi trội. い-adjective quá khứ dùng かった, な-adjective dùng でした.",
+    "ほしい đi với danh từ + が; たい đi với thân động từ ます. Mục đích đi đâu dùng thân động từ + に + 行きます.",
+    "Không áp một quy tắc te-form cho mọi động từ. Đặc biệt 行きます → 行って; nhóm 1 có って・んで・いて・いで・して.",
+    "てもいいですか là xin phép; てはいけません là cấm. Đáp はい、いいです không dùng để từ chối.",
+    "てから nhấn A hoàn tất rồi mới B. くて／で nối tính chất; đừng chia tính từ như động từ.",
+    "う trong hàng う đổi thành わない (買う→買わない). しない・こない là hai dạng bất quy tắc.",
+    "Trước 前に dùng thể từ điển, kể cả khi vế sau ở quá khứ. ことができます đặt sau động từ đã danh hóa bằng こと.",
+    "たことがあります nói trải nghiệm; việc vừa xảy ra thời điểm cụ thể dùng ました. たり không phải danh sách đầy đủ.",
+    "Không dùng thể thường tùy tiện với khách hàng/giáo viên. な-adjective và danh từ cần nhớ だ ở câu khẳng định trước と／と思います.",
+    "Trước とおもいます／といいます dùng mệnh đề thể thường. Với danh từ và な-adjective hiện tại khẳng định, dùng だと思います.",
+    "Không thêm の giữa mệnh đề động từ và danh từ chính. Động từ ở cụm bổ nghĩa dùng thể thường.",
+    "Vると thường nói kết quả tự nhiên/quy luật, không dùng để mời hoặc yêu cầu. とき dùng thể trước nó để chỉ mốc trước/sau.",
+    "あげる và くれる nhìn từ hai hướng khác nhau; もらう lấy người nhận làm điểm nhìn. Tránh thể hiện sự giúp đỡ như đang đòi mang ơn.",
+    "たら dùng thể た + ら, nhưng không có nghĩa quá khứ trong mọi câu. ても diễn tả nhượng bộ, không phải nối hai hành động theo thứ tự.",
+    "Khi làm đề tổng hợp, đừng chỉ dịch từng từ; xác định loại câu, trợ từ và đuôi động/tính từ trước rồi mới dịch tự nhiên.",
+  ];
+  const extraWords=[
+    ["わたしたち|watashitachi|chúng tôi","あのかた|ano kata|vị kia (lịch sự)","みなさん|minasan|mọi người","かた|kata|vị, người (lịch sự)","にほん|nihon|Nhật Bản","だいがく|daigaku|đại học"],
+    ["それ|sore|cái đó","あれ|are|cái kia","この|kono|cái này + danh từ","その|sono|cái đó + danh từ","あの|ano|cái kia + danh từ","めいし|meishi|danh thiếp"],
+    ["じむしょ|jimusho|văn phòng","かいぎしつ|kaigishitsu|phòng họp","エレベーター|erebeetaa|thang máy","ちか|chika|tầng hầm","くに|kuni|đất nước","うりば|uriba|quầy bán hàng"],
+    ["ごぜん|gozen|buổi sáng, a.m.","ごご|gogo|buổi chiều/tối, p.m.","けさ|kesa|sáng nay","こんばん|konban|tối nay","まいばん|maiban|mỗi tối","べんきょうします|benkyou shimasu|học"],
+    ["あるいて|aruite|đi bộ","しんかんせん|shinkansen|tàu cao tốc","ふね|fune|tàu thủy","タクシー|takushii|taxi","ひとりで|hitori de|một mình","ともだち|tomodachi|bạn bè"],
+    ["てがみ|tegami|thư","しゃしん|shashin|ảnh","おんがく|ongaku|âm nhạc","てんぷら|tenpura|tempura","サッカー|sakkaa|bóng đá","します|shimasu|làm"],
+    ["はし|hashi|đũa","スプーン|supuun|thìa","ナイフ|naifu|dao","フォーク|fooku|nĩa","もう|mou|đã, rồi","まだ|mada|vẫn chưa"],
+    ["きれい|kirei|đẹp, sạch","ゆうめい|yuumei|nổi tiếng","げんき|genki|khỏe, năng động","ひま|hima|rảnh","べんり|benri|tiện lợi","まち|machi|thành phố"],
+    ["こわい|kowai|đáng sợ","やさしい|yasashii|hiền, dễ","むずかしい|muzukashii|khó","かんたん|kantan|đơn giản","だいすき|daisuki|rất thích","あまり|amari|không…lắm"],
+    ["つくえ|tsukue|bàn học","いす|isu|ghế","れいぞうこ|reizouko|tủ lạnh","こうえん|kouen|công viên","き|ki|cây","ねこ|neko|mèo"],
+    ["ひとり|hitori|một người","ふたり|futari|hai người","～まい|mai|bộ đếm vật mỏng","～だい|dai|bộ đếm máy móc","～かい|kai|bộ đếm số lần","どのくらい|dono kurai|bao lâu, mức nào"],
+    ["どちら|dochira|bên nào","ほう|hou|phía, bên","いちばん|ichiban|nhất","きせつ|kisetsu|mùa","はる|haru|mùa xuân","ふゆ|fuyu|mùa đông"],
+    ["ほしい|hoshii|muốn có","かいもの|kaimono|mua sắm","あそびます|asobimasu|chơi","およぎます|oyogimasu|bơi","むかえます|mukaemasu|đón","つり|tsuri|câu cá"],
+    ["まっています|matte imasu|đang đợi","すわります|suwarimasu|ngồi","たちます|tachimasu|đứng","つかいます|tsukaimasu|dùng","もってきます|mottekimasu|mang đến","おしえます|oshiemasu|dạy, chỉ"],
+    ["ここ|koko|ở đây","そこ|soko|ở đó","あそこ|asoko|ở kia","はいってもいい|haitte mo ii|được phép vào","でてもいい|dete mo ii|được phép ra","だめ|dame|không được"],
+    ["それから|sorekara|sau đó","まず|mazu|trước hết","つぎに|tsugini|tiếp theo","さいごに|saigo ni|cuối cùng","シャワー|shawaa|vòi sen","は|ha|răng"],
+    ["おそく|osoku|muộn","はやく|hayaku|sớm, nhanh","しなければなりません|shinakereba narimasen|phải làm","しなくてもいい|shinakutemo ii|không cần làm","わすれます|wasuremasu|quên","だします|dashimasu|nộp, lấy ra"],
+    ["うんてんします|untenshimasu|lái xe","りょこうします|ryokou shimasu|du lịch","しゅみ|shumi|sở thích","とくい|tokui|giỏi, sở trường","まえに|mae ni|trước khi","できます|dekimasu|có thể"],
+    ["のぼります|noborimasu|leo","とまります|tomarimasu|trọ, dừng","そうじします|souji shimasu|dọn dẹp","せんたくします|sentaku shimasu|giặt giũ","なります|narimasu|trở nên","いちど|ichido|một lần"],
+    ["する|suru|làm (thể thường)","いく|iku|đi (thể thường)","くる|kuru|đến (thể thường)","みる|miru|xem (thể thường)","たべる|taberu|ăn (thể thường)","おもしろい|omoshiroi|thú vị"],
+    ["おもいます|omoimasu|nghĩ","いいます|iimasu|nói","たぶん|tabun|có lẽ","きっと|kitto|chắc chắn","ほんとう|hontou|sự thật","ニュース|nyuusu|tin tức"],
+    ["ひと|hito|người","もの|mono|đồ vật","めがね|megane|kính","あたらしい|atarashii|mới","きている|kite iru|đang mặc","しっている|shitte iru|đang biết"],
+    ["とき|toki|lúc, khi","はる|haru|mùa xuân","なつ|natsu|mùa hè","あき|aki|mùa thu","ふゆ|fuyu|mùa đông","まがります|magarimasu|rẽ"],
+    ["にもつ|nimotsu|hành lý","おしえます|oshiemasu|dạy","おくります|okurimasu|đưa tiễn, gửi","しょうかいします|shoukai shimasu|giới thiệu","あんないします|annai shimasu|hướng dẫn","つれていきます|tsurete ikimasu|dẫn đi"],
+    ["もし|moshi|nếu","じかん|jikan|thời gian","ひま|hima|rảnh","あめ|ame|mưa","ふります|furimasu|rơi (mưa)","だいじょうぶ|daijoubu|không sao"],
+    ["ふくしゅう|fukushuu|ôn tập","ぶんぽう|bunpou|ngữ pháp","たんご|tango|từ vựng","まちがい|machigai|lỗi","せいかい|seikai|đáp án đúng","ごうかく|goukaku|đỗ, đạt"],
+  ];
+  const bonusWords=[
+    ["りゅうがくせい|ryuugakusei|du học sinh","けんきゅうしゃ|kenkyuusha|nhà nghiên cứu","ぎんこういん|ginkouin|nhân viên ngân hàng","なんさい|nansai|mấy tuổi"],
+    ["かぎ|kagi|chìa khóa","つくえ|tsukue|bàn","とけい|tokei|đồng hồ","ざっし|zasshi|tạp chí"],
+    ["えき|eki|nhà ga","びょういん|byouin|bệnh viện","かいしゃ|kaisha|công ty","なんがい|nangai|tầng mấy"],
+    ["しちじ|shichiji|bảy giờ","はん|han|rưỡi","やすみ|yasumi|ngày nghỉ","なんぷん|nanpun|mấy phút"],
+    ["くるま|kuruma|ô tô","しんかんせん|shinkansen|tàu cao tốc","まいしゅう|maishuu|mỗi tuần","ひとりで|hitori de|một mình"],
+    ["てがみ|tegami|lá thư","メール|meeru|email","しんぶん|shinbun|báo","りょうり|ryouri|món ăn"],
+    ["ひらがな|hiragana|chữ Hiragana","えいご|eigo|tiếng Anh","かします|kashimasu|cho mượn","かります|karimasu|mượn"],
+    ["げんき|genki|khỏe, năng động","しんせつ|shinsetsu|tốt bụng","つめたい|tsumetai|lạnh (vật chạm vào)","あつい|atsui|nóng"],
+    ["ぜんぜん|zenzen|hoàn toàn không (với phủ định)","すこし|sukoshi|một chút","どちら|dochira|bên nào","どうして|doushite|tại sao"],
+    ["おしいれ|oshiire|tủ âm tường","みぎ|migi|bên phải","ひだり|hidari|bên trái","ちかく|chikaku|gần đây"],
+    ["ひとつ|hitotsu|một cái","ふたつ|futatsu|hai cái","なんにん|nannin|mấy người","～しゅうかん|shuukan|bộ đếm tuần"],
+    ["ちかい|chikai|gần","とおい|tooi|xa","あたたかい|atatakai|ấm áp","すずしい|suzushii|mát mẻ"],
+    ["ききたい|kikitai|muốn nghe/hỏi","かいたい|kaitai|muốn mua","どこか|dokoka|đâu đó","いつか|itsuka|một ngày nào đó"],
+    ["はいります|hairimasu|đi vào","でます|demasu|đi ra","みせます|misemasu|cho xem","もちます|mochimasu|mang, cầm"],
+    ["すいます|suimasu|hút","とります|torimasu|chụp, lấy","たばこ|tabako|thuốc lá","きんえん|kin'en|cấm hút thuốc"],
+    ["おわります|owarimasu|kết thúc","はじめます|hajimemasu|bắt đầu","それから|sorekara|sau đó","まず|mazu|trước hết"],
+    ["すてます|sutemasu|vứt bỏ","しめます|shimemasu|đóng","なにも|nanimo|không gì (với phủ định)","いつも|itsumo|luôn luôn"],
+    ["かきます|kakimasu|viết","はなします|hanashimasu|nói","しらべます|shirabemasu|tra cứu","なおします|naoshimasu|sửa"],
+    ["けいけん|keiken|kinh nghiệm","のぼります|noborimasu|leo","なります|narimasu|trở nên","なんども|nando mo|nhiều lần"],
+    ["だれ|dare|ai","なに|nani|cái gì","あした|ashita|ngày mai","きのう|kinou|hôm qua"],
+    ["しります|shirimasu|biết","たぶん|tabun|có lẽ","どうして|doushite|tại sao","どう|dou|như thế nào"],
+    ["おんな|onna|phụ nữ","おとこ|otoko|đàn ông","こども|kodomo|trẻ em","きています|kite imasu|đang mặc"],
+    ["まっすぐ|massugu|thẳng","とまります|tomarimasu|dừng","わたります|watarimasu|băng qua","しんごう|shingou|đèn giao thông"],
+    ["つれていきます|tsurete ikimasu|dẫn đi","かしてくれます|kashite kuremasu|cho tôi mượn giúp","なおします|naoshimasu|sửa","にもつ|nimotsu|hành lý"],
+    ["むり|muri|không thể, quá sức","よかったら|yokattara|nếu bạn thấy ổn","もし|moshi|nếu","あめ|ame|mưa"],
+    ["もういちど|mou ichido|thêm một lần nữa","しつもん|shitsumon|câu hỏi","こたえ|kotae|câu trả lời","もくひょう|mokuhyou|mục tiêu"],
+  ];
   const sampleTranslations=[
     "Tôi là học sinh/sinh viên. Anh Tanaka có phải là giáo viên không?",
     "Đây là từ điển của tôi. Đó là gì?",
@@ -86,7 +198,7 @@
     "Tôi đã dạy tiếng Nhật giúp bạn. Bạn tôi đã mang hành lý giúp tôi.",
     "Nếu có thời gian, chúng ta cùng đi xem phim nhé. Dù trời mưa tôi vẫn đi."
   ];
-  const units=n5Course.map((u,i)=>({title:`Bài ${String(i+1).padStart(2,"0")} · ${u.title}`,goal:u.goal,grammar:u.grammar.join("／"),explain:u.explain,words:u.words.map(x=>x.split("|")),quiz:u.quiz,meaning:sampleTranslations[i]||"",speak:u.speak}));
+  const units=n5Course.map((u,i)=>({title:`Bài ${String(i+1).padStart(2,"0")} · ${u.title}`,goal:u.goal,grammar:u.grammar.join("／"),explain:u.explain,teach:lessonNotes[i],pitfall:lessonPitfalls[i],words:[...u.words,...(extraWords[i]||[]),...(bonusWords[i]||[])].map(x=>x.split("|")),quiz:u.quiz,meaning:sampleTranslations[i]||"",speak:u.speak}));
   let active=0, qi=0, score=0, choice=-1, locked=false, activeQuiz=[];
   let done={}; try{done=JSON.parse(localStorage.getItem("kotoba-n5-course-v2")||"{}")}catch{}
   let speakScore={}; try{speakScore=JSON.parse(localStorage.getItem("kotoba-n5-speaking")||"{}")}catch{}
@@ -143,7 +255,7 @@
   document.querySelectorAll(".lesson[data-open=lessons]").forEach(b=>b.addEventListener("click",open));
   function enhanceLesson(){const card=$("lesson-content").querySelector(".unit");if(!card||card.dataset.enhanced)return;card.dataset.enhanced="true";const u=units[active],eyebrow=card.querySelector(":scope > .eyebrow"),title=card.querySelector(":scope > h3"),goal=card.querySelector(":scope > p"),vocabTitle=card.querySelector(":scope > h4"),vocab=card.querySelector(":scope > .vocab-grid"),grammar=card.querySelector(":scope > .grammar"),practice=card.querySelector(":scope > .practice");
     const top=document.createElement("div");top.className="unit-top";const heading=document.createElement("div");heading.className="unit-heading";heading.append(eyebrow,title);const meta=document.createElement("span");meta.className="unit-length";meta.textContent=`${u.words.length} từ mới · ${u.grammar.split(/／/).length} trọng điểm · ${activeQuiz.length} câu ôn`;top.append(heading,meta);card.insertBefore(top,goal);
-    const objective=document.createElement("section");objective.className="lesson-section objective-section";const objKicker=document.createElement("span");objKicker.className="section-index";objKicker.textContent="MỤC TIÊU";const objTitle=document.createElement("h4");objTitle.textContent="Sau bài này bạn có thể";objective.append(objKicker,objTitle,goal);const checks=document.createElement("div");checks.className="learning-checks";["Nhận biết và dùng từ mới","Tạo câu theo mẫu ngữ pháp","Nhớ bài qua phần kiểm tra"].forEach(t=>{const s=document.createElement("span");s.textContent="✓ "+t;checks.append(s)});objective.append(checks);card.insertBefore(objective,vocabTitle);
+    const objective=document.createElement("section");objective.className="lesson-section objective-section";const objKicker=document.createElement("span");objKicker.className="section-index";objKicker.textContent="MỤC TIÊU";const objTitle=document.createElement("h4");objTitle.textContent="Sau bài này bạn có thể";objective.append(objKicker,objTitle,goal);const checks=document.createElement("div");checks.className="learning-checks";["Nhận biết và dùng từ mới","Tạo câu theo mẫu ngữ pháp","Nhớ bài qua phần kiểm tra"].forEach(t=>{const s=document.createElement("span");s.textContent="✓ "+t;checks.append(s)});objective.append(checks);card.insertBefore(objective,vocabTitle);const teaching=document.createElement("section");teaching.className="lesson-section teaching-guide";teaching.innerHTML=`<div class="lesson-section-title"><span class="section-index">CÔNG THỨC</span><div><h4>Cách tạo câu và dùng mẫu</h4><p>Đọc từng công thức, xác định thành phần câu rồi thay từ để tự luyện.</p></div></div><div class="grammar-explain"><p>${esc(u.teach)}</p></div><aside class="pitfall-note"><b>Lỗi hay gặp</b><p>${esc(u.pitfall)}</p></aside>`;card.insertBefore(teaching,vocabTitle);
     const vocabSection=document.createElement("section");vocabSection.className="lesson-section";const vocabHead=document.createElement("div");vocabHead.className="lesson-section-title";vocabHead.innerHTML='<span class="section-index">01</span><div><h4>Từ vựng trọng tâm</h4><p>Bấm từng thẻ để nghe; đọc nghĩa rồi tự đặt một câu.</p></div>';vocabTitle.textContent="";vocabTitle.hidden=true;vocabSection.append(vocabHead,vocabTitle,vocab);card.insertBefore(vocabSection,grammar);
     const grammarHead=document.createElement("div");grammarHead.className="lesson-section-title";grammarHead.innerHTML='<span class="section-index">02</span><div><h4>Ngữ pháp từng bước</h4><p>Đọc cấu trúc, xem cách dùng rồi thay từ để tự tạo câu.</p></div>';grammar.prepend(grammarHead);const formula=grammar.querySelector(".example");if(formula){const patterns=document.createElement("div");patterns.className="pattern-list";formula.textContent.split(/／/).map(x=>x.trim()).filter(Boolean).forEach((p,i)=>{const row=document.createElement("div");row.className="pattern";const num=document.createElement("b");num.textContent=String(i+1).padStart(2,"0");const code=document.createElement("code");code.textContent=p;row.append(num,code);patterns.append(row)});formula.hidden=true;grammar.insertBefore(patterns,formula.nextSibling)}const detail=grammar.querySelector("p:not(.example)");if(detail){detail.textContent="Tình huống luyện: "+u.meaning;detail.className="grammar-context";const note=document.createElement("div");note.className="grammar-explain";const strong=document.createElement("b");strong.textContent="Cách dùng và điểm cần nhớ";const p=document.createElement("p");p.textContent=u.explain||u.grammar;note.append(strong,p);grammar.insertBefore(note,detail)}
     const model=grammar.querySelector("button[data-say]");if(model){const wrap=document.createElement("div");wrap.className="model-line";const modelText=model.nextElementSibling;const sample=document.createElement("div");sample.className="lesson-section-title";sample.innerHTML='<span class="section-index">03</span><div><h4>Câu mẫu theo ngữ cảnh</h4><p>Nghe mẫu, chú ý ngắt cụm và thay từ mới vào câu.</p></div>';grammar.insertBefore(sample,model);grammar.insertBefore(wrap,model);if(modelText&&modelText.classList.contains("example"))wrap.append(modelText);wrap.append(model);const task=document.createElement("p");task.className="self-task";task.innerHTML="<b>Tự luyện:</b> đổi ít nhất một từ trong câu, đọc lại và kiểm tra trợ từ / dạng động từ.";grammar.insertBefore(task,wrap.nextSibling)}

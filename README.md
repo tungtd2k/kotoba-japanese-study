@@ -7,7 +7,7 @@ Kotoba là trang web tĩnh, tiếng Việt, dành cho người học tiếng Nh�
 - Bảng Hiragana và Katakana, mẹo ghi nhớ, ví dụ và phát âm bằng Speech Synthesis.
 - Thẻ ghi nhớ, câu hỏi trắc nghiệm, khung luyện viết và hướng dẫn thứ tự nét.
 - Theo dõi số ký tự đã thuộc bằng `localStorage`.
-- Lộ trình N5 gồm 25 bài theo thứ tự từ nền tảng đến thể điều kiện, cộng một bài tổng ôn; mỗi bài có mục tiêu, nhóm từ vựng, các điểm ngữ pháp, giải thích sử dụng, câu mẫu và bài ôn 12 câu.
+- Lộ trình N5 gồm 25 bài theo trình tự Minna no Nihongo I và một bài tổng ôn; mỗi bài có 20 từ vựng, công thức ngữ pháp, hướng dẫn cách tạo câu, ví dụ có bản dịch, lưu ý lỗi thường gặp, luyện nói và bài ôn 22 câu.
 - Luyện nhắc lại bằng micro qua nhận diện giọng Nhật của trình duyệt (SpeechRecognition). Điểm hiển thị là độ khớp văn bản được nhận diện, không phải phân tích âm vị hay chứng nhận phát âm chuẩn.
 - Tiến độ bài học và lần luyện nói gần nhất được lưu trong `localStorage` trên thiết bị hiện tại.
 - N4, N3, N2 và N1 hiện có màn định hướng kỹ năng; nội dung bài học sẽ được triển khai theo từng cấp.
