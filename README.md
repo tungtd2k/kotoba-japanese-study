@@ -1,6 +1,6 @@
-# Kotoba — Học tiếng Nhật N5 → N4 → N3
+# Kotoba — Học tiếng Nhật N5 → N1
 
-Kotoba là trang web tĩnh, tiếng Việt, dành cho người mới bắt đầu học tiếng Nhật. Giao diện và tiến độ học được lưu trực tiếp trong trình duyệt, không cần tài khoản hay máy chủ.
+Kotoba là trang web tĩnh, tiếng Việt, dành cho người học tiếng Nhật. Trang chính chia lối vào theo cấp JLPT N5–N1, phát âm, học tiếp và luyện tập; mỗi cấp mở một màn khu học riêng. Giao diện và tiến độ học được lưu trực tiếp trong trình duyệt, không cần tài khoản hay máy chủ.
 
 ## Đang có
 
@@ -10,7 +10,7 @@ Kotoba là trang web tĩnh, tiếng Việt, dành cho người mới bắt đầ
 - Lộ trình N5 gồm 25 bài sơ cấp và một bài ôn tập tổng hợp; mỗi bài có từ vựng, điểm ngữ pháp, câu mẫu tiếng Nhật và bài kiểm tra 10 câu.
 - Luyện nhắc lại bằng micro qua nhận diện giọng Nhật của trình duyệt (SpeechRecognition). Điểm hiển thị là độ khớp văn bản được nhận diện, không phải phân tích âm vị hay chứng nhận phát âm chuẩn.
 - Tiến độ bài học và lần luyện nói gần nhất được lưu trong `localStorage` trên thiết bị hiện tại.
-- Các chặng N4 và N3 được định hướng cho giai đoạn tiếp theo.
+- N4, N3, N2 và N1 hiện có màn định hướng kỹ năng; nội dung bài học sẽ được triển khai theo từng cấp.
 
 ## Chạy tại máy
 
