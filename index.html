@@ -153,7 +153,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </style>
 
 <style>
-.lesson-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}.unit-btn{padding:12px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--ink);font:inherit;cursor:pointer}.unit-btn[aria-pressed=true]{border-color:#8aab78;box-shadow:inset 0 0 0 1px #8aab78}.unit-btn small{display:block;color:var(--muted)}.unit{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}.unit h3{margin:0 0 6px}.unit p{margin:4px 0;color:var(--muted)}.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.vocab{border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;padding:11px;cursor:pointer}.vocab b{display:block;font:700 1.25rem var(--font-jp)}.vocab span,.vocab small{display:block;color:var(--muted)}.grammar{padding:14px;border-radius:12px;background:var(--soft);margin-top:12px}.grammar strong{display:block;margin-bottom:6px}.example{font-family:var(--font-jp);font-size:1.08rem;margin-top:8px!important;color:var(--ink)!important}.practice{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.practice-q{font-weight:700}.practice-options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.practice-options button{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;padding:8px 12px;cursor:pointer}.practice-options button[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}#lesson-feedback{min-height:1.5em;color:var(--good);font-weight:700}.next-units{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.next-units article{padding:14px;background:var(--soft);border-radius:12px}.next-units h3{margin:0 0 5px;font-size:1rem}.next-units p{margin:0;color:var(--muted);font-size:.85rem}
+.lesson-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}.unit-btn{padding:12px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--ink);font:inherit;cursor:pointer}.unit-btn[aria-pressed=true]{border-color:#8aab78;box-shadow:inset 0 0 0 1px #8aab78}.unit-btn small{display:block;color:var(--muted)}.unit{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}.unit h3{margin:0 0 6px}.unit p{margin:4px 0;color:var(--muted)}.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.vocab{border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;padding:11px;cursor:pointer}.vocab b{display:block;font:700 1.25rem var(--font-jp)}.vocab span,.vocab small{display:block;color:var(--muted)}.grammar{padding:14px;border-radius:12px;background:var(--soft);margin-top:12px}.grammar strong{display:block;margin-bottom:6px}.example{font-family:var(--font-jp);font-size:1.08rem;margin-top:8px!important;color:var(--ink)!important}.speak-box{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:12px}.speak-box>strong{display:block}.speak-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.speak-actions span{color:var(--muted);font-size:.88rem;flex:1 1 240px}.practice{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.practice-q{font-weight:700}.practice-options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.practice-options button{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;padding:8px 12px;cursor:pointer}.practice-options button[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}#lesson-feedback{min-height:1.5em;color:var(--good);font-weight:700}.next-units{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.next-units article{padding:14px;background:var(--soft);border-radius:12px}.next-units h3{margin:0 0 5px;font-size:1rem}.next-units p{margin:0;color:var(--muted);font-size:.85rem}
 @media(max-width:760px){.lesson-list{grid-template-columns:repeat(2,1fr)}.vocab-grid{grid-template-columns:repeat(2,1fr)}.next-units{grid-template-columns:1fr}}
 </style>
 <div class="wrap">
@@ -201,10 +201,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   </div>
 
   <section class="panel" id="p-lessons" hidden>
-    <p class="tip left">Học theo thứ tự: xem từ mới, đọc mẫu câu thành tiếng, rồi làm 5 câu ôn tập. Tiến độ được lưu trên thiết bị này.</p>
+    <p class="tip left">Lộ trình N5 gồm 25 bài: học từ mới, nắm mẫu ngữ pháp, nghe và nhắc lại câu tiếng Nhật, rồi làm bài ôn tập. Tiến độ được lưu trên thiết bị này. Luyện micro cần trình duyệt hỗ trợ nhận diện tiếng Nhật.</p>
     <div class="lesson-list" id="lesson-list" aria-label="Chọn bài học"></div>
     <div id="lesson-content"></div>
-    <div class="section-title"><div><h2>Sau N5</h2><p>Nội dung tiếp theo sẽ mở rộng theo cùng cấu trúc bài học.</p></div></div>
+    <div class="section-title"><div><h2>Sau N5</h2><p>Hoàn thành 25 bài rồi chuyển sang chặng N4.</p></div></div>
     <div class="next-units"><article><h3>N4 · Giao tiếp hằng ngày</h3><p>Thể quá khứ, thể て, xin phép và nhờ vả; đọc hội thoại ngắn.</p></article><article><h3>N3 · Diễn đạt và đọc hiểu</h3><p>Thể thông thường, nguyên nhân và so sánh; luyện đọc đoạn văn theo ngữ cảnh.</p></article><article><h3>Các kiểu luyện tập</h3><p>Từ vựng · Ngữ pháp · Nghe và nhắc lại · Đọc hiểu · Kanji theo cấp độ.</p></article></div>
   </section>
 
@@ -691,8 +691,9 @@ function updateDashboard(){
   $("kana-count").textContent=count+" / 92 ký tự đã thuộc";
   $("kana-caption").textContent=count?"Tốt lắm! Tiếp tục ôn để nhớ lâu hơn.":"Hãy bắt đầu với Hiragana hôm nay.";
   const done=window.kotobaLessonProgress?window.kotobaLessonProgress():0;
-  const n5=Math.round((pct+done/4*100)/2);
-  $("n5-meter").style.width=n5+"%";$("n5-count").textContent="N5 · Kana "+pct+"% · Bài "+done+"/4";
+  const total=window.kotobaLessonTotal?window.kotobaLessonTotal():25;
+  const n5=Math.round((pct+done/total*100)/2);
+  $("n5-meter").style.width=n5+"%";$("n5-count").textContent="N5 · Kana "+pct+"% · Bài "+done+"/"+total;
 }
 function openStudy(t){setTab(t);document.querySelector(".study-head").scrollIntoView({behavior:"smooth",block:"start"})}
 document.querySelectorAll(".lesson").forEach(b=>b.addEventListener("click",()=>openStudy(b.dataset.open)));

@@ -7,7 +7,10 @@ Kotoba là trang web tĩnh, tiếng Việt, dành cho người mới bắt đầ
 - Bảng Hiragana và Katakana, mẹo ghi nhớ, ví dụ và phát âm bằng Speech Synthesis.
 - Thẻ ghi nhớ, câu hỏi trắc nghiệm, khung luyện viết và hướng dẫn thứ tự nét.
 - Theo dõi số ký tự đã thuộc bằng `localStorage`.
-- Lộ trình JLPT N5 → N4 → N3. N5 là chặng học đang mở; nội dung N4 và N3 được định hướng cho các giai đoạn tiếp theo.
+- Lộ trình N5 gồm 25 bài sơ cấp với từ vựng, điểm ngữ pháp, câu mẫu tiếng Nhật và bài ôn tập sau từng bài.
+- Luyện nhắc lại bằng micro qua nhận diện giọng Nhật của trình duyệt (SpeechRecognition). Điểm hiển thị là độ khớp văn bản được nhận diện, không phải phân tích âm vị hay chứng nhận phát âm chuẩn.
+- Tiến độ bài học và lần luyện nói gần nhất được lưu trong `localStorage` trên thiết bị hiện tại.
+- Các chặng N4 và N3 được định hướng cho giai đoạn tiếp theo.
 
 ## Chạy tại máy
 
@@ -16,6 +19,10 @@ Mở `index.html` trong trình duyệt. Đây là project HTML/CSS/JavaScript th
 ## Xuất bản GitHub Pages
 
 Workflow trong `.github/workflows/pages.yml` tự xuất bản thư mục gốc lên GitHub Pages sau khi bật Pages dùng GitHub Actions trong phần Settings → Pages của repository.
+
+## Luyện nói
+
+Mở trang qua HTTPS (GitHub Pages), dùng trình duyệt hỗ trợ `SpeechRecognition` như Chrome và cấp quyền micro. Tính năng chuyển tiếng nói thành văn bản có thể cần kết nối mạng và phụ thuộc dịch vụ nhận diện của trình duyệt. Trình duyệt không hỗ trợ API sẽ báo rõ và không có nút chấm điểm.
 
 ## Ghi công
 
