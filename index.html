@@ -79,6 +79,7 @@ button:focus-visible,.cell:focus-visible,.opt:focus-visible{outline:3px solid va
 .ex .hl{color:var(--accent)}
 
 /* flash */
+.flash-setup{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}.flash-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.flash-controls label{display:grid;gap:6px;font-weight:650}.flash-controls select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px}.flash-actions{margin-top:12px;flex-wrap:wrap}.flash-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;max-height:340px;overflow:auto;margin:12px 0;padding:2px}.flash-pick{display:grid;grid-template-columns:auto 32px 1fr;gap:7px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}.flash-pick.is-known{border-color:var(--good)}.flash-glyph{font-family:var(--font-jp);font-size:1.6rem;text-align:center}.flash-roman{color:var(--muted)}.known-toggle{grid-column:2/4;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.78rem;text-align:left;cursor:pointer}.flash-pick.is-known .known-toggle{color:var(--good);font-weight:700}.flash-setup .meta{margin:0 0 0 10px}@media(max-width:520px){.flash-controls{grid-template-columns:1fr}.flash-actions .btn{flex:1;font-size:.85rem;padding:8px}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;max-width:420px;margin:0 auto;min-height:280px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:pointer;text-align:center;width:100%;font:inherit;color:inherit}
 .card .big{font-size:7rem}
@@ -255,18 +256,24 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   </section>
 
   <section class="panel" id="p-flash" hidden>
-    <div class="meta" id="f-meta"></div>
-    <button class="card" id="f-card" aria-label="Lật thẻ">
-      <p class="big" id="f-k"></p>
-      <p class="romaji" id="f-r" style="visibility:hidden"></p>
-      <p class="tip" id="f-h" style="visibility:hidden"></p>
-    </button>
-    <div class="row center" style="margin-top:16px">
-      <button class="btn" id="f-no">Chưa thuộc</button>
-      <button class="btn primary" id="f-yes">Đã thuộc</button>
-    </div>
-    <div class="row center" style="margin-top:10px">
-      <button class="btn" id="f-reset">Xáo lại và học lại từ đầu</button>
+    <section class="flash-setup" aria-label="Chọn chữ để ôn">
+      <div class="flash-controls">
+        <label>Bảng chữ<select id="f-script"><option value="hira">Hiragana</option><option value="kata">Katakana</option></select></label>
+        <label>Nhóm chữ<select id="f-group"><option value="all">Toàn bộ bảng</option><option value="vowel">Nguyên âm</option><option value="k">Hàng K</option><option value="s">Hàng S</option><option value="t">Hàng T</option><option value="n">Hàng N</option><option value="h">Hàng H</option><option value="m">Hàng M</option><option value="y">Hàng Y</option><option value="r">Hàng R</option><option value="w">Hàng W và ん／ン</option></select></label>
+      </div>
+      <div class="row flash-actions">
+        <button class="btn" id="f-select-all">Chọn hết nhóm</button><button class="btn" id="f-select-none">Bỏ chọn</button>
+        <button class="btn" id="f-select-new">Chọn chữ chưa thuộc</button><button class="btn" id="f-select-known">Chọn chữ đã thuộc</button>
+      </div>
+      <p class="tip left">Tích vào chữ muốn đưa vào lượt ôn. Dấu ✓ cho biết chữ đã được đánh dấu thuộc; bạn có thể đổi trạng thái này ngay trong danh sách.</p>
+      <div id="f-picker" class="flash-picker" aria-label="Danh sách chữ Kana"></div>
+      <div class="row center"><button class="btn primary" id="f-start">Bắt đầu ôn các chữ đã chọn</button><span id="f-selected-count" class="meta"></span></div>
+    </section>
+    <div id="f-session" hidden>
+      <div class="meta" id="f-meta"></div>
+      <button class="card" id="f-card" aria-label="Lật thẻ"><p class="big" id="f-k"></p><p class="romaji" id="f-r" style="visibility:hidden"></p><p class="tip" id="f-h" style="visibility:hidden"></p></button>
+      <div class="row center" style="margin-top:16px"><button class="btn" id="f-no">Chưa thuộc</button><button class="btn primary" id="f-yes">Đã thuộc</button></div>
+      <div class="row center" style="margin-top:10px"><button class="btn" id="f-reset">Xáo lại các chữ đã chọn</button></div>
     </div>
   </section>
 
@@ -503,11 +510,22 @@ function setTab(t){
   if(t==="exam")initExam();
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);$("scripts").hidden=b.dataset.tab==="lessons";$("study-heading").textContent=activeLevel+" · "+({lessons:"Bài học",chart:"Bảng chữ Kana",flash:"Thẻ nhớ Kana",quiz:"Trắc nghiệm Kana",write:"Luyện viết Kana"}[b.dataset.tab]||"Luyện tập")});
-document.querySelectorAll("#scripts button").forEach(b=>b.onclick=()=>{
-  script=b.dataset.s;
-  document.querySelectorAll("#scripts button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  sel=0;renderChart();showDetail(ALL(script)[0]);setTab(tab);
-});
+function selectScript(next){
+  if(next===script)return;
+  const oldScript=script,oldCurrent=current(),sound=oldCurrent&&oldCurrent.r;
+  script=next;
+  const paired=ALL(script).findIndex(c=>c.r===sound);sel=paired>=0?paired:Math.min(sel,ALL(script).length-1);
+  document.querySelectorAll("#scripts button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===script));
+  $("f-script").value=script;renderChart();showDetail(current());
+  if(tab==="flash"){
+    deck=deck.map(c=>ALL(script).find(n=>n.r===c.r)).filter(Boolean);
+    flashSelected=new Set([...flashSelected].map(k=>ALL(oldScript).find(c=>c.k===k)?.r).map(r=>ALL(script).find(c=>c.r===r)?.k).filter(Boolean));saveFlashSelection();
+    renderFlashPicker();if(deck.length)showCard();
+  }else if(tab==="quiz"){
+    qs=qs.map(c=>ALL(script).find(n=>n.r===c.r)).filter(Boolean);showQ();
+  }else if(tab==="write")showWrite();
+}
+document.querySelectorAll("#scripts button").forEach(b=>b.onclick=()=>selectScript(b.dataset.s));
 
 /* chart */
 function renderChart(){
@@ -547,32 +565,49 @@ $("d-toggle").onclick=()=>{
   $("d-toggle").setAttribute("aria-expanded",o);$("d-toggle").textContent=o?"Thu gọn":"Mẹo và ví dụ";
 };
 
-/* flashcards */
-let deck=[],di=0,flipped=false;
-function initFlash(){
-  deck=shuffle(ALL(script).filter(c=>!known[script].has(c.k)));
-  if(!deck.length)deck=shuffle(ALL(script));
-  di=0;showCard();
+/* Flashcards: chọn nhóm, chữ và trạng thái thuộc trước khi bắt đầu */
+let deck=[],di=0,flipped=false,flashSelected=new Set(),flashReady=false;
+let flashSelectionSaved={hira:null,kata:null};
+try{const saved=JSON.parse(localStorage.getItem("kana-flash-selection")||"{}");flashSelectionSaved={hira:Array.isArray(saved.hira)?saved.hira:null,kata:Array.isArray(saved.kata)?saved.kata:null}}catch(e){}
+function saveFlashSelection(){flashSelectionSaved[script]=[...flashSelected];try{localStorage.setItem("kana-flash-selection",JSON.stringify(flashSelectionSaved))}catch(e){}}
+const FLASH_GROUPS={all:c=>true,vowel:c=>c.row===0,k:c=>c.row===1,s:c=>c.row===2,t:c=>c.row===3,n:c=>c.row===4,h:c=>c.row===5,m:c=>c.row===6,y:c=>c.row===7,r:c=>c.row===8,w:c=>c.row>=9};
+function groupKana(){return ALL(script).filter(FLASH_GROUPS[$("f-group").value]||FLASH_GROUPS.all)}
+function renderFlashPicker(){
+  const chars=groupKana(),box=$("f-picker");box.innerHTML="";
+  chars.forEach(c=>{
+    const item=document.createElement("div");item.className="flash-pick"+(known[script].has(c.k)?" is-known":"");
+    const choose=document.createElement("input");choose.type="checkbox";choose.checked=flashSelected.has(c.k);choose.setAttribute("aria-label","Chọn "+c.k+" để ôn");choose.onchange=()=>{if(choose.checked)flashSelected.add(c.k);else flashSelected.delete(c.k);saveFlashSelection();updateFlashCount()};
+    const glyph=document.createElement("span");glyph.className="flash-glyph";glyph.textContent=c.k;
+    const roman=document.createElement("span");roman.className="flash-roman";roman.textContent=c.r;
+    const knownBtn=document.createElement("button");knownBtn.type="button";knownBtn.className="known-toggle";knownBtn.setAttribute("aria-pressed",known[script].has(c.k));knownBtn.textContent=known[script].has(c.k)?"✓ Đã thuộc":"＋ Đánh dấu thuộc";
+    knownBtn.onclick=e=>{e.preventDefault();e.stopPropagation();if(known[script].has(c.k))known[script].delete(c.k);else known[script].add(c.k);saveKnown();renderFlashPicker()};
+    item.append(choose,glyph,roman,knownBtn);box.append(item);
+  });updateFlashCount();
 }
+function updateFlashCount(){$("f-selected-count").textContent=`Đã chọn ${flashSelected.size} chữ`}
+function initFlash(){
+  if(!flashReady){flashSelected=new Set(flashSelectionSaved[script]||ALL(script).filter(c=>!known[script].has(c.k)).map(c=>c.k));flashReady=true;}
+  $("f-script").value=script;renderFlashPicker();
+  if(deck.length)showCard();else{$("f-session").hidden=true;$("f-start").hidden=false;}
+}
+$("f-script").onchange=e=>selectScript(e.target.value);
+$("f-group").onchange=renderFlashPicker;
+$("f-select-all").onclick=()=>{groupKana().forEach(c=>flashSelected.add(c.k));saveFlashSelection();renderFlashPicker()};
+$("f-select-none").onclick=()=>{groupKana().forEach(c=>flashSelected.delete(c.k));saveFlashSelection();renderFlashPicker()};
+$("f-select-new").onclick=()=>{groupKana().forEach(c=>{if(known[script].has(c.k))flashSelected.delete(c.k);else flashSelected.add(c.k)});saveFlashSelection();renderFlashPicker()};
+$("f-select-known").onclick=()=>{groupKana().forEach(c=>{if(known[script].has(c.k))flashSelected.add(c.k);else flashSelected.delete(c.k)});saveFlashSelection();renderFlashPicker()};
+$("f-start").onclick=()=>{deck=shuffle(ALL(script).filter(c=>flashSelected.has(c.k)));if(!deck.length){toast("Hãy chọn ít nhất một chữ để ôn.");return}di=0;flipped=false;$("f-session").hidden=false;showCard()};
 function showCard(){
-  const c=deck[di];
-  if(!c){$("f-meta").textContent="Hết bộ thẻ. Bấm \"Xáo lại\" để học lại.";$("f-k").textContent="✓";$("f-r").style.visibility="hidden";$("f-h").style.visibility="hidden";return}
-  flipped=false;
-  $("f-k").textContent=c.k;
-  $("f-r").textContent=c.r;$("f-h").textContent=c.hint;
-  $("f-r").style.visibility="hidden";$("f-h").style.visibility="hidden";
+  const c=deck[di];$("f-session").hidden=false;
+  if(!c){$("f-meta").textContent="Đã hết lượt ôn. Bạn có thể chọn thêm chữ hoặc bắt đầu lại.";$("f-k").textContent="✓";$("f-r").style.visibility="hidden";$("f-h").style.visibility="hidden";return}
+  $("f-k").textContent=c.k;$("f-r").textContent=c.r;$("f-h").textContent=c.hint;
+  $("f-r").style.visibility=flipped?"visible":"hidden";$("f-h").style.visibility=flipped?"visible":"hidden";
   $("f-meta").textContent=`Thẻ ${di+1}/${deck.length} · Đã thuộc ${known[script].size}/${ALL(script).length}`;
 }
-$("f-card").onclick=()=>{
-  if(!deck[di])return;
-  flipped=!flipped;
-  $("f-r").style.visibility=flipped?"visible":"hidden";
-  $("f-h").style.visibility=flipped?"visible":"hidden";
-  if(flipped)say(deck[di].k);
-};
-$("f-yes").onclick=()=>{const c=deck[di];if(!c)return;known[script].add(c.k);saveKnown();di++;showCard()};
-$("f-no").onclick=()=>{const c=deck[di];if(!c)return;known[script].delete(c.k);saveKnown();deck.push(deck.splice(di,1)[0]);if(di>=deck.length)di=0;showCard()};
-$("f-reset").onclick=()=>{known[script].clear();saveKnown();initFlash()};
+$("f-card").onclick=()=>{if(!deck[di])return;flipped=!flipped;$("f-r").style.visibility=flipped?"visible":"hidden";$("f-h").style.visibility=flipped?"visible":"hidden";if(flipped)say(deck[di].k)};
+$("f-yes").onclick=()=>{const c=deck[di];if(!c)return;known[script].add(c.k);saveKnown();renderFlashPicker();di++;flipped=false;showCard()};
+$("f-no").onclick=()=>{const c=deck[di];if(!c)return;known[script].delete(c.k);saveKnown();renderFlashPicker();deck.push(deck.splice(di,1)[0]);if(di>=deck.length)di=0;flipped=false;showCard()};
+$("f-reset").onclick=()=>{deck=shuffle(ALL(script).filter(c=>flashSelected.has(c.k)));di=0;flipped=false;showCard()};
 
 /* quiz */
 let qs=[],qi=0,score=0,answered=false;
@@ -755,6 +790,6 @@ $("start-study").addEventListener("click",()=>{openLevel("N5");if(window.kotobaN
 $("f-yes").addEventListener("click",updateDashboard);
 updateDashboard();
 </script>
-<script src="./lessons.js?v=lesson-dom-guard-1"></script>
+<script src="./lessons.js?v=kana-flash-selection-1"></script>
 
 </body></html>
