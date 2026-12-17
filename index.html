@@ -512,17 +512,17 @@ function setTab(t){
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);$("scripts").hidden=b.dataset.tab==="lessons";$("study-heading").textContent=activeLevel+" · "+({lessons:"Bài học",chart:"Bảng chữ Kana",flash:"Thẻ nhớ Kana",quiz:"Trắc nghiệm Kana",write:"Luyện viết Kana"}[b.dataset.tab]||"Luyện tập")});
 function selectScript(next){
   if(next===script)return;
-  const oldScript=script,oldCurrent=current(),sound=oldCurrent&&oldCurrent.r;
+  const oldScript=script,oldCurrent=current();
   script=next;
-  const paired=ALL(script).findIndex(c=>c.r===sound);sel=paired>=0?paired:Math.min(sel,ALL(script).length-1);
+  const paired=oldCurrent?ALL(script).findIndex(c=>c.row===oldCurrent.row&&c.col===oldCurrent.col):-1;sel=paired>=0?paired:Math.min(sel,ALL(script).length-1);
   document.querySelectorAll("#scripts button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===script));
   $("f-script").value=script;renderChart();showDetail(current());
-  if(flashReady){flashSelected=new Set([...flashSelected].map(k=>ALL(oldScript).find(c=>c.k===k)?.r).map(r=>ALL(script).find(c=>c.r===r)?.k).filter(Boolean));saveFlashSelection();}
+  if(flashReady){flashSelected=new Set([...flashSelected].map(k=>{const old=ALL(oldScript).find(c=>c.k===k);return old&&ALL(script).find(c=>c.row===old.row&&c.col===old.col)?.k}).filter(Boolean));saveFlashSelection();}
   if(tab==="flash"){
-    deck=deck.map(c=>ALL(script).find(n=>n.r===c.r)).filter(Boolean);
+    deck=deck.map(c=>ALL(script).find(n=>n.row===c.row&&n.col===c.col)).filter(Boolean);
     renderFlashPicker();if(deck.length)showCard();
   }else if(tab==="quiz"){
-    qs=qs.map(c=>ALL(script).find(n=>n.r===c.r)).filter(Boolean);showQ();
+    qs=qs.map(c=>ALL(script).find(n=>n.row===c.row&&n.col===c.col)).filter(Boolean);showQ();
   }else if(tab==="write")showWrite();
 }
 document.querySelectorAll("#scripts button").forEach(b=>b.onclick=()=>selectScript(b.dataset.s));
@@ -790,6 +790,6 @@ $("start-study").addEventListener("click",()=>{openLevel("N5");if(window.kotobaN
 $("f-yes").addEventListener("click",updateDashboard);
 updateDashboard();
 </script>
-<script src="./lessons.js?v=kana-flash-selection-1"></script>
+<script src="./lessons.js?v=kana-flash-selection-2"></script>
 
 </body></html>
