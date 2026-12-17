@@ -81,6 +81,7 @@ button:focus-visible,.cell:focus-visible,.opt:focus-visible{outline:3px solid va
 
 /* flash */
 .flash-setup{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}.flash-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.flash-controls label{display:grid;gap:6px;font-weight:650}.flash-controls select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px}.flash-actions{margin-top:12px;flex-wrap:wrap}.flash-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;max-height:340px;overflow:auto;margin:12px 0;padding:2px}.flash-pick{display:grid;grid-template-columns:auto 32px 1fr;gap:7px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}.flash-pick.is-known{border-color:var(--good)}.flash-glyph{font-family:var(--font-jp);font-size:1.6rem;text-align:center}.flash-roman{color:var(--muted)}.known-toggle{grid-column:2/4;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.78rem;text-align:left;cursor:pointer}.flash-pick.is-known .known-toggle{color:var(--good);font-weight:700}.flash-setup .meta{margin:0 0 0 10px}@media(max-width:520px){.flash-controls{grid-template-columns:1fr}.flash-actions .btn{flex:1;font-size:.85rem;padding:8px}}
+.flash-mode{margin-bottom:14px}.flash-form-title{margin:0 0 12px}.vocab-add-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.vocab-add-form label{display:grid;gap:6px;font-weight:650}.vocab-add-form input{box-sizing:border-box;width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px}.vocab-add-form button{min-height:42px}.vocab-pick{grid-template-columns:auto minmax(0,1fr) auto}.vocab-pick-main{min-width:0}.vocab-pick-jp{display:block;font-family:var(--font-jp);font-size:1.2rem;font-weight:700;overflow-wrap:anywhere}.vocab-pick-reading,.vocab-pick-meaning{display:block;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}.vocab-pick-actions{display:flex;gap:4px;flex-wrap:wrap}.vocab-pick-actions button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.76rem;cursor:pointer;padding:4px}.vocab-pick.is-known .vocab-known{color:var(--good);font-weight:700}.vocab-pick .vocab-delete{color:var(--bad)}.vocab-card .eyebrow{font-size:.75rem;color:var(--muted);letter-spacing:.08em}.vocab-back{width:100%;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.vocab-back p{margin:6px 0}.vocab-back #vocab-reading-show{font-family:var(--font-jp);font-size:1.4rem;font-weight:700}.vocab-back #vocab-meaning-show{font-size:1.1rem}@media(max-width:700px){.vocab-add-form{grid-template-columns:1fr}.vocab-pick{grid-template-columns:auto minmax(0,1fr)}.vocab-pick-actions{grid-column:2}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;max-width:420px;margin:0 auto;min-height:280px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:pointer;text-align:center;width:100%;font:inherit;color:inherit}
 .card .big{font-size:7rem}
@@ -258,6 +259,11 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   </section>
 
   <section class="panel" id="p-flash" hidden>
+    <div class="seg flash-mode" role="tablist" aria-label="Loại flashcard">
+      <button type="button" id="f-mode-kana" aria-pressed="true">Thẻ chữ Kana</button>
+      <button type="button" id="f-mode-vocab" aria-pressed="false">Từ vựng của tôi</button>
+    </div>
+    <div id="f-kana-mode">
     <section class="flash-setup" aria-label="Chọn chữ để ôn">
       <div class="flash-controls">
         <label>Bảng chữ<select id="f-script"><option value="hira">Hiragana</option><option value="kata">Katakana</option></select></label>
@@ -277,6 +283,36 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <div class="row center" style="margin-top:16px"><button class="btn" id="f-no">Chưa thuộc</button><button class="btn primary" id="f-yes">Đã thuộc</button></div>
       <div class="row center" style="margin-top:10px"><button class="btn" id="f-reset">Xáo lại các chữ đã chọn</button></div>
     </div>
+    </div>
+    <section id="f-vocab-mode" hidden>
+      <section class="flash-setup" aria-label="Thêm từ vựng cá nhân">
+        <h3 class="flash-form-title">Thêm từ vựng của bạn</h3>
+        <form id="vocab-add-form" class="vocab-add-form">
+          <label>Từ / cụm từ tiếng Nhật<input id="vocab-japanese" type="text" required maxlength="80" placeholder="例：水を飲みます"></label>
+          <label>Cách đọc<input id="vocab-reading" type="text" maxlength="100" placeholder="みずをのみます / mizu o nomimasu"></label>
+          <label>Nghĩa tiếng Việt<input id="vocab-meaning" type="text" required maxlength="160" placeholder="Tôi uống nước"></label>
+          <button class="btn primary" type="submit">＋ Thêm từ</button>
+        </form>
+        <p class="tip left">Từ bạn thêm và trạng thái đã thuộc sẽ được lưu trong bộ nhớ trình duyệt này, kể cả khi tải lại trang.</p>
+      </section>
+      <section class="flash-setup" aria-label="Chọn từ vựng để ôn">
+        <div class="row flash-actions">
+          <button class="btn" id="vocab-select-all">Chọn hết</button><button class="btn" id="vocab-select-none">Bỏ chọn</button>
+          <button class="btn" id="vocab-select-new">Chọn chưa thuộc</button><button class="btn" id="vocab-select-known">Chọn đã thuộc</button>
+        </div>
+        <div id="vocab-list" class="flash-picker vocab-picker" aria-label="Từ vựng đã lưu"></div>
+        <div class="row center"><button class="btn primary" id="vocab-start">Bắt đầu ôn từ đã chọn</button><span id="vocab-selected-count" class="meta"></span></div>
+      </section>
+      <div id="vocab-session" hidden>
+        <div class="meta" id="vocab-meta"></div>
+        <button class="card vocab-card" id="vocab-card" type="button" aria-label="Lật thẻ từ vựng">
+          <span class="eyebrow">TỪ TIẾNG NHẬT</span><p class="big" id="vocab-front"></p>
+          <div id="vocab-back" class="vocab-back" hidden><p id="vocab-reading-show" lang="ja"></p><p id="vocab-meaning-show"></p></div>
+        </button>
+        <div class="row center" style="margin-top:12px"><button class="btn" id="vocab-say">🔊 Nghe từ</button><button class="btn" id="vocab-no">Chưa thuộc</button><button class="btn primary" id="vocab-yes">Đã thuộc</button></div>
+        <div class="row center" style="margin-top:10px"><button class="btn" id="vocab-reset">Xáo lại từ đã chọn</button></div>
+      </div>
+    </section>
   </section>
 
   <section class="panel" id="p-quiz" hidden>
@@ -507,7 +543,7 @@ function setTab(t){
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
   ["chart","flash","quiz","write","exam"].forEach(n=>$("p-"+n).hidden=n!==t);
   const bothChoice=$("scripts").querySelector('[data-s="both"]');if(bothChoice)bothChoice.hidden=t!=="chart";
-  if(t==="flash")initFlash();
+  if(t==="flash"){if(flashMode==="vocab")initCustomVocab();else initFlash();}
   if(t==="quiz")initQuiz();
   if(t==="write")initWrite();
   if(t==="exam")initExam();
@@ -617,6 +653,45 @@ $("f-card").onclick=()=>{if(!deck[di])return;flipped=!flipped;$("f-r").style.vis
 $("f-yes").onclick=()=>{const c=deck[di];if(!c)return;known[script].add(c.k);saveKnown();renderFlashPicker();di++;flipped=false;showCard()};
 $("f-no").onclick=()=>{const c=deck[di];if(!c)return;known[script].delete(c.k);saveKnown();renderFlashPicker();deck.push(deck.splice(di,1)[0]);if(di>=deck.length)di=0;flipped=false;showCard()};
 $("f-reset").onclick=()=>{deck=shuffle(ALL(script).filter(c=>flashSelected.has(c.k)));di=0;flipped=false;showCard()};
+
+/* Từ vựng cá nhân: lưu trên trình duyệt và dùng lại sau khi tải trang */
+let flashMode="kana",customVocab=[],vocabDeck=[],vocabIndex=0,vocabFlipped=false;
+try{const saved=JSON.parse(localStorage.getItem("kotoba-custom-vocab-v1")||"[]");if(Array.isArray(saved))customVocab=saved.filter(v=>v&&typeof v.jp==="string"&&typeof v.meaning==="string").map(v=>({id:String(v.id||Date.now()+Math.random()),jp:v.jp,reading:String(v.reading||""),meaning:v.meaning,known:!!v.known,selected:!!v.selected}))}catch(e){}
+function saveCustomVocab(){try{localStorage.setItem("kotoba-custom-vocab-v1",JSON.stringify(customVocab))}catch(e){toast("Không lưu được dữ liệu. Bộ nhớ trình duyệt có thể đã đầy.")}}
+function renderCustomVocab(){
+  const host=$("vocab-list");host.innerHTML="";
+  customVocab.forEach(v=>{
+    const row=document.createElement("div");row.className="flash-pick vocab-pick"+(v.known?" is-known":"");
+    const select=document.createElement("input");select.type="checkbox";select.checked=v.selected;select.setAttribute("aria-label","Chọn "+v.jp+" để ôn");select.onchange=()=>{v.selected=select.checked;saveCustomVocab();updateVocabCount()};
+    const main=document.createElement("div");main.className="vocab-pick-main";
+    const jp=document.createElement("span");jp.className="vocab-pick-jp";jp.lang="ja";jp.textContent=v.jp;
+    const reading=document.createElement("span");reading.className="vocab-pick-reading";reading.textContent=v.reading||"(chưa có cách đọc)";
+    const meaning=document.createElement("span");meaning.className="vocab-pick-meaning";meaning.textContent=v.meaning;main.append(jp,reading,meaning);
+    const actions=document.createElement("div");actions.className="vocab-pick-actions";
+    const knownBtn=document.createElement("button");knownBtn.type="button";knownBtn.className="vocab-known";knownBtn.setAttribute("aria-pressed",v.known);knownBtn.textContent=v.known?"✓ Đã thuộc":"Đánh dấu thuộc";knownBtn.onclick=()=>{v.known=!v.known;saveCustomVocab();renderCustomVocab()};
+    const remove=document.createElement("button");remove.type="button";remove.className="vocab-delete";remove.textContent="Xóa";remove.setAttribute("aria-label","Xóa từ "+v.jp);remove.onclick=()=>{const oldIndex=vocabDeck.findIndex(x=>x.id===v.id);if(oldIndex>=0){vocabDeck=vocabDeck.filter(x=>x.id!==v.id);if(oldIndex<vocabIndex)vocabIndex--;if(vocabIndex>=vocabDeck.length)vocabIndex=0}customVocab=customVocab.filter(x=>x.id!==v.id);saveCustomVocab();renderCustomVocab();if(flashMode==="vocab"&&vocabDeck.length)showVocabCard()};
+    actions.append(knownBtn,remove);row.append(select,main,actions);host.append(row);
+  });
+  if(!customVocab.length){const empty=document.createElement("p");empty.className="tip";empty.textContent="Chưa có từ nào. Thêm từ ở biểu mẫu phía trên để bắt đầu.";host.append(empty)}
+  updateVocabCount();
+}
+function updateVocabCount(){$("vocab-selected-count").textContent=`Đã chọn ${customVocab.filter(v=>v.selected).length} / ${customVocab.length} từ`}
+function initCustomVocab(){renderCustomVocab();if(vocabDeck.length)showVocabCard();else{$("vocab-session").hidden=true}}
+function setFlashMode(mode){flashMode=mode;const vocab=mode==="vocab";$("f-kana-mode").hidden=vocab;$("f-vocab-mode").hidden=!vocab;$("f-mode-kana").setAttribute("aria-pressed",!vocab);$("f-mode-vocab").setAttribute("aria-pressed",vocab);if(vocab)initCustomVocab();else initFlash()}
+$("f-mode-kana").onclick=()=>setFlashMode("kana");
+$("f-mode-vocab").onclick=()=>setFlashMode("vocab");
+$("vocab-add-form").onsubmit=e=>{e.preventDefault();const jp=$("vocab-japanese").value.trim(),reading=$("vocab-reading").value.trim(),meaning=$("vocab-meaning").value.trim();if(!jp||!meaning)return;customVocab.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),jp,reading,meaning,known:false,selected:true});saveCustomVocab();e.target.reset();renderCustomVocab()};
+$("vocab-select-all").onclick=()=>{customVocab.forEach(v=>v.selected=true);saveCustomVocab();renderCustomVocab()};
+$("vocab-select-none").onclick=()=>{customVocab.forEach(v=>v.selected=false);saveCustomVocab();renderCustomVocab()};
+$("vocab-select-new").onclick=()=>{customVocab.forEach(v=>v.selected=!v.known);saveCustomVocab();renderCustomVocab()};
+$("vocab-select-known").onclick=()=>{customVocab.forEach(v=>v.selected=v.known);saveCustomVocab();renderCustomVocab()};
+$("vocab-start").onclick=()=>{vocabDeck=shuffle(customVocab.filter(v=>v.selected));if(!vocabDeck.length){toast("Hãy thêm hoặc chọn ít nhất một từ để ôn.");return}vocabIndex=0;vocabFlipped=false;showVocabCard()};
+function showVocabCard(){const v=vocabDeck[vocabIndex];$("vocab-session").hidden=false;if(!v){$("vocab-meta").textContent="Đã hết lượt ôn từ đã chọn.";$("vocab-front").textContent="✓";$("vocab-back").hidden=true;return}$("vocab-meta").textContent=`Từ ${vocabIndex+1}/${vocabDeck.length} · Đã thuộc ${customVocab.filter(x=>x.known).length}/${customVocab.length}`;$("vocab-front").textContent=v.jp;$("vocab-reading-show").textContent=v.reading;$("vocab-meaning-show").textContent=v.meaning;$("vocab-back").hidden=!vocabFlipped}
+$("vocab-card").onclick=()=>{if(!vocabDeck[vocabIndex])return;vocabFlipped=!vocabFlipped;$("vocab-back").hidden=!vocabFlipped;if(vocabFlipped)say(vocabDeck[vocabIndex].jp)};
+$("vocab-say").onclick=()=>{if(vocabDeck[vocabIndex])say(vocabDeck[vocabIndex].jp)};
+$("vocab-yes").onclick=()=>{const v=vocabDeck[vocabIndex];if(!v)return;const source=customVocab.find(x=>x.id===v.id);if(source)source.known=true;saveCustomVocab();renderCustomVocab();vocabIndex++;vocabFlipped=false;showVocabCard()};
+$("vocab-no").onclick=()=>{const v=vocabDeck[vocabIndex];if(!v)return;const source=customVocab.find(x=>x.id===v.id);if(source)source.known=false;saveCustomVocab();renderCustomVocab();vocabDeck.push(vocabDeck.splice(vocabIndex,1)[0]);if(vocabIndex>=vocabDeck.length)vocabIndex=0;vocabFlipped=false;showVocabCard()};
+$("vocab-reset").onclick=()=>{vocabDeck=shuffle(customVocab.filter(v=>v.selected));vocabIndex=0;vocabFlipped=false;showVocabCard()};
 
 /* quiz */
 let qs=[],qi=0,score=0,answered=false;
@@ -799,6 +874,6 @@ $("start-study").addEventListener("click",()=>{openLevel("N5");if(window.kotobaN
 $("f-yes").addEventListener("click",updateDashboard);
 updateDashboard();
 </script>
-<script src="./lessons.js?v=kana-both-tables-1"></script>
+<script src="./lessons.js?v=custom-vocab-flashcards-1"></script>
 
 </body></html>
