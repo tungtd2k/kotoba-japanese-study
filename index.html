@@ -517,9 +517,9 @@ function selectScript(next){
   const paired=ALL(script).findIndex(c=>c.r===sound);sel=paired>=0?paired:Math.min(sel,ALL(script).length-1);
   document.querySelectorAll("#scripts button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===script));
   $("f-script").value=script;renderChart();showDetail(current());
+  if(flashReady){flashSelected=new Set([...flashSelected].map(k=>ALL(oldScript).find(c=>c.k===k)?.r).map(r=>ALL(script).find(c=>c.r===r)?.k).filter(Boolean));saveFlashSelection();}
   if(tab==="flash"){
     deck=deck.map(c=>ALL(script).find(n=>n.r===c.r)).filter(Boolean);
-    flashSelected=new Set([...flashSelected].map(k=>ALL(oldScript).find(c=>c.k===k)?.r).map(r=>ALL(script).find(c=>c.r===r)?.k).filter(Boolean));saveFlashSelection();
     renderFlashPicker();if(deck.length)showCard();
   }else if(tab==="quiz"){
     qs=qs.map(c=>ALL(script).find(n=>n.r===c.r)).filter(Boolean);showQ();
