@@ -53,6 +53,7 @@ button:focus-visible,.cell:focus-visible,.opt:focus-visible{outline:3px solid va
 .split{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
 .chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.chart.both{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.chart-subtable{min-width:0}.chart-subtitle{font-size:.82rem;color:var(--muted);font-weight:700;margin:0 0 8px}.chart-subgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}@media(max-width:760px){.chart.both{grid-template-columns:1fr}}
 .cell{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 2px 6px;text-align:center;cursor:pointer;font:inherit;color:inherit;min-width:0}
 .cell .k{display:block;font-family:var(--font-jp);font-size:1.8rem;font-size:clamp(1.5rem,5.5vw,2.1rem);line-height:1.15}
 .cell .alt{display:block;font-family:var(--font-jp);font-size:1rem;font-size:clamp(.95rem,3.4vw,1.15rem);line-height:1.2;color:var(--muted);opacity:.85}
@@ -214,6 +215,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="seg" id="scripts" aria-label="Loại chữ">
       <button data-s="hira" aria-pressed="true">Hiragana</button>
       <button data-s="kata" aria-pressed="false">Katakana</button>
+      <button data-s="both" aria-pressed="false" hidden>Cả hai</button>
     </div>
   </div>
 
@@ -504,18 +506,23 @@ function setTab(t){
   $("p-lessons").hidden=t!=="lessons";
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
   ["chart","flash","quiz","write","exam"].forEach(n=>$("p-"+n).hidden=n!==t);
+  const bothChoice=$("scripts").querySelector('[data-s="both"]');if(bothChoice)bothChoice.hidden=t!=="chart";
   if(t==="flash")initFlash();
   if(t==="quiz")initQuiz();
   if(t==="write")initWrite();
   if(t==="exam")initExam();
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);$("scripts").hidden=b.dataset.tab==="lessons";$("study-heading").textContent=activeLevel+" · "+({lessons:"Bài học",chart:"Bảng chữ Kana",flash:"Thẻ nhớ Kana",quiz:"Trắc nghiệm Kana",write:"Luyện viết Kana"}[b.dataset.tab]||"Luyện tập")});
-function selectScript(next){
-  if(next===script)return;
+function selectScript(next,preserveBoth=false){
+  if(next==="both"){
+    bothScripts=true;document.querySelectorAll("#scripts button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s==="both"));
+    renderChart();showDetail(current());return;
+  }
+  if(next===script&&!bothScripts)return;
   const oldScript=script,oldCurrent=current();
-  script=next;
+  script=next;bothScripts=preserveBoth;
   const paired=oldCurrent?ALL(script).findIndex(c=>c.row===oldCurrent.row&&c.col===oldCurrent.col):-1;sel=paired>=0?paired:Math.min(sel,ALL(script).length-1);
-  document.querySelectorAll("#scripts button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===script));
+  document.querySelectorAll("#scripts button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===(bothScripts?"both":script)));
   $("f-script").value=script;renderChart();showDetail(current());
   if(flashReady){flashSelected=new Set([...flashSelected].map(k=>{const old=ALL(oldScript).find(c=>c.k===k);return old&&ALL(script).find(c=>c.row===old.row&&c.col===old.col)?.k}).filter(Boolean));saveFlashSelection();}
   if(tab==="flash"){
@@ -528,18 +535,20 @@ function selectScript(next){
 document.querySelectorAll("#scripts button").forEach(b=>b.onclick=()=>selectScript(b.dataset.s));
 
 /* chart */
+let bothScripts=false;
 function renderChart(){
-  const c=$("chart");c.innerHTML="";
-  SETS[script].forEach(ch=>{
-    const b=document.createElement("button");
-    if(!ch){b.className="cell empty";b.disabled=true;b.tabIndex=-1;c.appendChild(b);return}
-    b.className="cell"+(known[script].has(ch.k)?" known":"");
+  const c=$("chart");c.innerHTML="";c.classList.toggle("both",bothScripts);
+  const renderSet=(grid,s)=>SETS[s].forEach(ch=>{
+    if(!ch){const empty=document.createElement("button");empty.className="cell empty";empty.disabled=true;empty.tabIndex=-1;grid.appendChild(empty);return}
+    const b=document.createElement("button");b.className="cell"+(known[s].has(ch.k)?" known":"");
     b.innerHTML=`<span class="k">${ch.k}</span><span class="alt">${ch.alt}</span><span class="r">${ch.r}</span>`;
-    b.setAttribute("aria-pressed",ch.k===current().k);
-    b.setAttribute("aria-label",ch.k+" "+ch.alt+" "+ch.r);
-    b.onclick=()=>{sel=ALL(script).findIndex(x=>x.k===ch.k);showDetail(ch);renderChart();say(ch.k)};
-    c.appendChild(b);
+    b.setAttribute("aria-pressed",ch.row===current().row&&ch.col===current().col);
+    b.setAttribute("aria-label",(s==="hira"?"Hiragana ":"Katakana ")+ch.k+" "+ch.r);
+    b.onclick=()=>{if(bothScripts&&s!==script)selectScript(s,true);script=s;sel=ALL(script).findIndex(x=>x.row===ch.row&&x.col===ch.col);renderChart();showDetail(current());say(current().k)};
+    grid.appendChild(b);
   });
+  if(bothScripts){["hira","kata"].forEach(s=>{const wrap=document.createElement("section");wrap.className="chart-subtable";const heading=document.createElement("h3");heading.className="chart-subtitle";heading.textContent=s==="hira"?"HIRAGANA":"KATAKANA";const grid=document.createElement("div");grid.className="chart-subgrid";wrap.append(heading,grid);c.append(wrap);renderSet(grid,s)})}
+  else renderSet(c,script);
 }
 function current(){return ALL(script)[sel]}
 function showDetail(ch){
@@ -790,6 +799,6 @@ $("start-study").addEventListener("click",()=>{openLevel("N5");if(window.kotobaN
 $("f-yes").addEventListener("click",updateDashboard);
 updateDashboard();
 </script>
-<script src="./lessons.js?v=kana-flash-selection-2"></script>
+<script src="./lessons.js?v=kana-both-tables-1"></script>
 
 </body></html>
